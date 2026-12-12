@@ -49,7 +49,7 @@ kbd{font:inherit;background:#0f4a50;color:var(--ink);border-radius:6px;padding:1
 .song h3{margin:0;font-size:21px;line-height:1.2}
 .song p{margin:0;color:var(--mut);font-size:14px}
 .rk{font:26px "Black Han Sans",sans-serif;color:var(--ye);min-width:40px;text-align:center}
-.rk.no{color:#3d6b70;font-size:16px}
+.rk.no{color:#3d6b70;font:13px "Gowun Dodum",sans-serif}
 .det{position:sticky;top:12px;background:var(--deep);border-radius:20px;padding:20px;display:grid;gap:16px}
 .cover{aspect-ratio:16/9;border-radius:14px;position:relative;overflow:hidden;display:flex;align-items:end;padding:16px}
 .cover h2{margin:0;font-size:clamp(28px,4vw,40px);line-height:1.05;color:#03181b;position:relative}
@@ -76,7 +76,8 @@ input[type=range]{accent-color:var(--ye);flex:1}
 .rank li b,.mem li b{font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rank li em{font:16px "Black Han Sans",sans-serif;font-style:normal;color:var(--ye)}
 .rank li i{font-style:normal;font-variant-numeric:tabular-nums}
-.rank li i.none{font-size:13px;color:var(--mut)}
+.rank li.empty{grid-template-columns:28px minmax(0,1fr) auto}
+.rank li.empty small{font:12px/1.2 "Gowun Dodum",sans-serif;color:var(--mut)}
 .me{outline:2px solid var(--tq)}
 .rooms li{grid-template-columns:minmax(0,1fr) auto}
 .rooms small{display:block;color:var(--mut)}
@@ -290,7 +291,7 @@ function renderDet(){
  $('cover').style.background=`linear-gradient(135deg,${s.c[0]},${s.c[1]})`;$('dt').textContent=s.n;
  $('meta').innerHTML=[['장르',s.g],['BPM',s.bpm],['길이',fmt(c.end)],['노트',c.notes.length],['레벨','Lv.'+s.lv[diff]],['키','6K']].map(([a,v])=>`<div>${a}<b>${v}</b></div>`).join('');
  $('diffs').innerHTML=DIFFS.map((d,i)=>`<button aria-pressed="${i===diff}" data-i="${i}">${d}<small>Lv.${s.lv[i]}</small></button>`).join('');
- $('best').innerHTML=b?`내 기기 최고 기록 <b>${b.r}</b> · ${b.s.toLocaleString()}점 · ${b.a}%`:'이 기기에선 아직 기록이 없어요';
+ $('best').innerHTML=b?`내 기기 최고 기록 <b>${b.r}</b> · ${b.s.toLocaleString()}점 · ${b.a}%`:'<small>이 기기에선 아직 기록이 없어요</small>';
  renderRank();
 }
 const follower=()=>NR&&!amHost();
@@ -456,7 +457,7 @@ $('nick').addEventListener('change',e=>{myName=cleanName(e.target.value);e.targe
 // --- 내 기록 (이 기기) ---
 function renderRank(){
  $('rkt').textContent=SONGS[song].n;
- $('rank').innerHTML=DIFFS.map((d,i)=>{const b=getBest(song,i);return `<li class="${i===diff?'me':''}"><span>${i+1}</span><b>${d}</b><em>${b?esc(b.r):'—'}</em>${b?`<i>${b.s.toLocaleString()}</i>`:'<i class="none">기록 없음</i>'}</li>`}).join('');
+ $('rank').innerHTML=DIFFS.map((d,i)=>{const b=getBest(song,i);return b?`<li class="${i===diff?'me':''}"><span>${i+1}</span><b>${d}</b><em>${esc(b.r)}</em><i>${b.s.toLocaleString()}</i></li>`:`<li class="empty ${i===diff?'me':''}"><span>${i+1}</span><b>${d}</b><small>기록 없음</small></li>`}).join('');
 }
 function saveRemote(){}
 
