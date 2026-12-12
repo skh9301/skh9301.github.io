@@ -76,6 +76,7 @@ input[type=range]{accent-color:var(--ye);flex:1}
 .rank li b,.mem li b{font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rank li em{font:16px "Black Han Sans",sans-serif;font-style:normal;color:var(--ye)}
 .rank li i{font-style:normal;font-variant-numeric:tabular-nums}
+.rank li i.none{font-size:13px;color:var(--mut)}
 .me{outline:2px solid var(--tq)}
 .rooms li{grid-template-columns:minmax(0,1fr) auto}
 .rooms small{display:block;color:var(--mut)}
@@ -455,7 +456,7 @@ $('nick').addEventListener('change',e=>{myName=cleanName(e.target.value);e.targe
 // --- 내 기록 (이 기기) ---
 function renderRank(){
  $('rkt').textContent=SONGS[song].n;
- $('rank').innerHTML=DIFFS.map((d,i)=>{const b=getBest(song,i);return `<li class="${i===diff?'me':''}"><span>${i+1}</span><b>${d}</b><em>${b?esc(b.r):'—'}</em><i>${b?b.s.toLocaleString():'기록 없음'}</i></li>`}).join('');
+ $('rank').innerHTML=DIFFS.map((d,i)=>{const b=getBest(song,i);return `<li class="${i===diff?'me':''}"><span>${i+1}</span><b>${d}</b><em>${b?esc(b.r):'—'}</em>${b?`<i>${b.s.toLocaleString()}</i>`:'<i class="none">기록 없음</i>'}</li>`}).join('');
 }
 function saveRemote(){}
 
