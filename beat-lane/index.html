@@ -30,7 +30,7 @@ kbd{font:inherit;background:#0f4a50;color:var(--ink);border-radius:6px;padding:1
 </style>
 <main>
 <header>
-<div><h1>비트 레인</h1><p class="sub">6키 리듬 게임 · 수록곡은 모두 코드로 만든 AI 작곡 · 방 코드로 친구와 대결</p></div>
+<div><h1>비트 레인<span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></h1><p class="sub">6키 리듬 게임 · 수록곡은 모두 코드로 만든 AI 작곡 · 방 코드로 친구와 대결</p></div>
 <div class="hud" id="hud" hidden>
 <div><span>점수</span><b id="hs">0</b></div>
 <div><span>콤보</span><b id="hc">0</b></div>
@@ -172,6 +172,41 @@ button:disabled{opacity:.5;cursor:not-allowed}
 </section>
 </main>
 
+<style id="skin">
+body{background:radial-gradient(1100px 600px at 0% -10%,#11666b 0,transparent 60%),radial-gradient(900px 520px at 105% 0%,#6a2330 0,transparent 55%),radial-gradient(800px 600px at 50% 120%,#0d4a52 0,transparent 60%),#04181b;background-attachment:fixed;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(#ffffff07 1px,transparent 1px),linear-gradient(90deg,#ffffff07 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:linear-gradient(#000,transparent 75%);mask-image:linear-gradient(#000,transparent 75%)}
+main{position:relative}
+header{padding-bottom:14px;border-bottom:1px solid #ffffff14;margin-bottom:22px}
+h1{font-size:clamp(40px,7vw,64px);background:linear-gradient(90deg,#ff6b5b,#ffd23f 50%,#3fe0c5);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 22px #ff6b5b44);display:flex;align-items:center;gap:14px}
+.eq{display:inline-flex;gap:4px;align-items:flex-end;height:34px}
+.eq i{width:6px;border-radius:3px;background:linear-gradient(#3fe0c5,#ffd23f);animation:eq .9s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.6s}.eq i:nth-child(4){animation-delay:-.15s}.eq i:nth-child(5){animation-delay:-.45s}
+@keyframes eq{0%,100%{height:25%}50%{height:100%}}
+@keyframes spin{to{transform:rotate(1turn)}}
+.song{background:linear-gradient(135deg,#0d434acc,#062a2fcc);border:2px solid #ffffff12;box-shadow:0 6px 18px #0006;position:relative;overflow:hidden}
+.song::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#ffffff12 50%,transparent 70%);transform:translateX(-100%);transition:transform .7s;pointer-events:none}
+.song:hover::after{transform:translateX(100%)}
+.song[aria-selected=true]{border-color:var(--ye);background:linear-gradient(135deg,#17616a,#0b3d44);box-shadow:0 0 0 1px var(--ye),0 10px 30px #ffd23f2e}
+.art{position:relative;overflow:hidden;border-radius:50%;box-shadow:inset 0 0 0 3px #ffffff40,0 4px 14px #0008}
+.art::before{content:"";position:absolute;inset:-20%;background:repeating-conic-gradient(#ffffff26 0 12deg,transparent 12deg 30deg);animation:spin 14s linear infinite}
+.art::after{content:"";position:absolute;z-index:1;width:36%;height:36%;left:32%;top:32%;border-radius:50%;background:#03181b;box-shadow:0 0 0 3px #ffffff55}
+.art span{position:relative;z-index:2;font-size:13px;color:#ffd23f}
+.song[aria-selected=true] .art::before{animation-duration:2.5s}
+.song h3{font-size:22px}
+.det{background:linear-gradient(180deg,#0b3c43f2,#03181bf2);border:1px solid #ffffff16;box-shadow:0 24px 70px #000a}
+.cover{aspect-ratio:16/10;box-shadow:0 14px 40px #0009}
+.cover::before{content:"";position:absolute;width:62%;aspect-ratio:1;right:-12%;top:-22%;border-radius:50%;background:radial-gradient(circle,#fff6 0 6%,var(--lbl,#ff6b5b) 6% 22%,transparent 22%),repeating-radial-gradient(circle,#0a1416 0 2px,#162427 2px 5px);box-shadow:0 10px 40px #0008;animation:spin 5s linear infinite;z-index:0}
+.cover canvas{z-index:1}.cover h2{z-index:2;font-size:clamp(30px,4.6vw,46px);text-shadow:0 2px 0 #ffffff66}
+.meta div{background:#ffffff0a;border:1px solid #ffffff12}
+.panel{background:#ffffff08;border:1px solid #ffffff14}
+button{transition:transform .1s,filter .2s,box-shadow .2s}
+button:hover:not(:disabled){filter:brightness(1.15)}button:active:not(:disabled){transform:translateY(1px) scale(.98)}
+button.go{background:linear-gradient(135deg,#ff6b5b,#ffa94d);box-shadow:0 8px 26px #ff6b5b55;text-shadow:0 1px 0 #0003}
+button[aria-pressed=true]{background:linear-gradient(135deg,#3fe0c5,#b6f7ea);box-shadow:0 6px 18px #3fe0c544}
+.stage{border:2px solid #ffffff1c;box-shadow:0 0 0 6px #ffffff06,0 30px 80px #000c,0 0 70px #3fe0c526}
+.live{border:1px solid #ffffff14;background:linear-gradient(180deg,#0b3c43,#03181b)}
+.grade{background:linear-gradient(180deg,#fff,#ffd23f);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 24px #ffd23f66);font-size:120px}
+</style>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -282,13 +317,13 @@ function preview(){
 const list=$('list');
 function renderList(){
  list.innerHTML=SONGS.map((s,i)=>{const b=getBest(i,diff);return `<div class="song" role="option" tabindex="0" data-i="${i}" aria-selected="${i===song}">
- <div class="art" style="background:linear-gradient(135deg,${s.c[0]},${s.c[1]})">${i+1}</div>
+ <div class="art" style="background:linear-gradient(135deg,${s.c[0]},${s.c[1]})"><span>${i+1}</span></div>
  <div><h3>${s.n}</h3><p>${s.g} · ${s.bpm} BPM · Lv.${s.lv[diff]}</p></div>
  <div class="rk ${b?'':'no'}">${b?b.r:'—'}</div></div>`}).join('');
 }
 function renderDet(){
  const s=SONGS[song],c=build(song,diff),b=getBest(song,diff);
- $('cover').style.background=`linear-gradient(135deg,${s.c[0]},${s.c[1]})`;$('dt').textContent=s.n;
+ $('cover').style.background=`linear-gradient(135deg,${s.c[0]},${s.c[1]})`;$('cover').style.setProperty('--lbl',s.c[1]);$('dt').textContent=s.n;
  $('meta').innerHTML=[['장르',s.g],['BPM',s.bpm],['길이',fmt(c.end)],['노트',c.notes.length],['레벨','Lv.'+s.lv[diff]],['키','6K']].map(([a,v])=>`<div>${a}<b>${v}</b></div>`).join('');
  $('diffs').innerHTML=DIFFS.map((d,i)=>`<button aria-pressed="${i===diff}" data-i="${i}">${d}<small>Lv.${s.lv[i]}</small></button>`).join('');
  $('best').innerHTML=b?`내 기기 최고 기록 <b>${b.r}</b> · ${b.s.toLocaleString()}점 · ${b.a}%`:'<small>이 기기에선 아직 기록이 없어요</small>';
@@ -314,7 +349,7 @@ function drawViz(tm){
 
 // ---- game ----
 const WIN={p:.045,g:.09,o:.135};
-let st='sel',S,t0,ei,judge,jt,flash=Array(N).fill(0),held=Array(N).fill(0),fx=[];
+let sparks=[],st='sel',S,t0,ei,judge,jt,flash=Array(N).fill(0),held=Array(N).fill(0),fx=[];
 function now(){return ac.currentTime-t0-(ac.outputLatency||0)}
 function start(delay){
  stopPreview();initAudio();ac.resume();
@@ -344,7 +379,7 @@ function hit(l){
  S.score+=({p:300,g:200,o:100})[k]+Math.min(S.combo,100)*2;
  // 회복: 정확할수록, 콤보가 길수록 더 많이
  S.hp=Math.min(100,S.hp+({p:1.5,g:.8,o:0})[k]+(S.combo%25===0?5:0));
- setJ(k);tick();fx.push({l,t:performance.now(),k});hud();
+ setJ(k);tick();fx.push({l,t:performance.now(),k});for(let i=0;i<(k==='p'?14:8);i++)sparks.push({x:l*LW+LW/2,y:HY,vx:(Math.random()-.5)*9,vy:-Math.random()*8-2,a:1,c:JTXT[k][1]});hud();
 }
 function miss(o){
  if(st!=='play')return;
@@ -395,26 +430,26 @@ function draw(){
  const n=st==='play'?now():S?S.end:0,s=SONGS[song];
  const beat=60/s.bpm,pulse=st==='play'&&n>0?Math.max(0,1-((n%beat)/beat)*3):0;
  for(let l=0;l<N;l++){
-  const lx=l*LW;x.fillStyle=l%2?'#06262a':'#082d32';x.fillRect(lx,0,LW,H);
+  const lx=l*LW;{const lg=x.createLinearGradient(0,0,0,H);lg.addColorStop(0,'#03181b');lg.addColorStop(1,l%2?'#0a3238':'#0c3a41');x.fillStyle=lg;x.fillRect(lx,0,LW,H)}
   if(held[l]||flash[l]>0){const g=x.createLinearGradient(0,HY,0,0);g.addColorStop(0,COL[l]+'66');g.addColorStop(1,COL[l]+'00');x.fillStyle=g;x.fillRect(lx,0,LW,HY)}
   flash[l]=Math.max(0,flash[l]-.08);
  }
  x.strokeStyle='#0f4a50';x.lineWidth=2;for(let l=1;l<N;l++){x.beginPath();x.moveTo(l*LW,0);x.lineTo(l*LW,H);x.stroke()}
  x.strokeStyle='#1a6a72';x.lineWidth=3;x.beginPath();x.moveTo(W/2,0);x.lineTo(W/2,H);x.stroke();
- x.fillStyle='rgba(255,210,63,'+(.5+pulse*.5)+')';x.fillRect(0,HY-3,W,6);
+ x.shadowColor='#ffd23f';x.shadowBlur=10+pulse*24;x.fillStyle='rgba(255,210,63,'+(.6+pulse*.4)+')';x.fillRect(0,HY-3,W,6);x.shadowBlur=0;
  x.textAlign='center';x.font='24px "Black Han Sans",sans-serif';
  for(let l=0;l<N;l++){
-  x.fillStyle=held[l]?COL[l]:'#0f4a50';x.beginPath();x.roundRect(l*LW+7,HY+16,LW-14,48,12);x.fill();
+  {const kg=x.createLinearGradient(0,HY+16,0,HY+64);kg.addColorStop(0,held[l]?'#fff':'#16575e');kg.addColorStop(1,held[l]?COL[l]:'#0b3a40');x.fillStyle=kg;if(held[l]){x.shadowColor=COL[l];x.shadowBlur=24}x.beginPath();x.roundRect(l*LW+7,HY+16,LW-14,48,12);x.fill();x.shadowBlur=0}
   x.fillStyle=held[l]?'#03181b':'#8fbcb6';x.fillText(LBL[l],l*LW+LW/2,HY+49);
  }
  if(st==='play'){
   const pps=speed*200;
+  if(S.combo>=10){x.fillStyle='#ffffff0c';x.font='150px "Black Han Sans",sans-serif';x.fillText(S.combo,W/2,H*.5)}
   for(const o of S.notes){
    if(o.h)continue;
    const y=HY-(o.t-n)*pps;if(y<-30)break;
    if(n-o.t>WIN.o){miss(o);if(st!=='play')break;continue}
-   x.fillStyle=COL[o.l];x.beginPath();x.roundRect(o.l*LW+6,y-11,LW-12,22,11);x.fill();
-   x.fillStyle='#ffffffaa';x.fillRect(o.l*LW+18,y-5,LW-36,4);
+   {const ng=x.createLinearGradient(0,y-11,0,y+11);ng.addColorStop(0,'#fff');ng.addColorStop(.45,COL[o.l]);ng.addColorStop(1,COL[o.l]);x.fillStyle=ng;x.shadowColor=COL[o.l];x.shadowBlur=16;x.beginPath();x.roundRect(o.l*LW+6,y-11,LW-12,22,11);x.fill();x.shadowBlur=0;x.fillStyle='#ffffffcc';x.fillRect(o.l*LW+18,y-7,LW-36,3)}
   }
  }
  if(S){
@@ -437,6 +472,7 @@ function draw(){
  }
  const pt=performance.now();
  fx=fx.filter(f=>pt-f.t<300);
+ for(const p of sparks){p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.a-=.03;x.globalAlpha=Math.max(0,p.a);x.fillStyle=p.c;x.fillRect(p.x-2,p.y-2,4,4)}x.globalAlpha=1;sparks=sparks.filter(p=>p.a>0);
  for(const f of fx){const a=1-(pt-f.t)/300;x.strokeStyle=JTXT[f.k][1];x.globalAlpha=a;x.lineWidth=4;x.beginPath();x.arc(f.l*LW+LW/2,HY,16+(1-a)*36,0,7);x.stroke()}x.globalAlpha=1;
  if(judge&&pt-jt<500&&st==='play'){const [tx,c]=JTXT[judge],sc=1+Math.max(0,.3-(pt-jt)/300);x.save();x.translate(W/2,H*.4);x.scale(sc,sc);x.fillStyle=c;x.font='44px "Black Han Sans",sans-serif';x.fillText(tx,0,0);if(S.combo>1&&judge!=='m'){x.fillStyle='#eafaf7';x.font='28px "Black Han Sans",sans-serif';x.fillText(S.combo+' 콤보',0,40)}x.restore()}
 }
