@@ -7,7 +7,7 @@
 <meta name="claude:search" content="A six-lane falling-note rhythm game in the browser with fourteen synthesized songs in different genres and a health bar that drains on misses and refills on accurate hits. Players pick a song on a select screen with previews, difficulty and best ranks, then hit S, D, F, J, K, L or tap the lanes as notes reach the line, earning Perfect, Great or Good judgments, combos and a final rank. Players can open a room with a short code, with no sign-in, to start the same song together and watch each other's live scores and health. Similar to DJMAX, osu!mania or Guitar Hero, with a deep teal stage and coral, yellow and turquoise notes.">
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Dodum&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#062a2e;--deep:#03181b;--card:#0a3a40;--ink:#eafaf7;--mut:#8fbcb6;--co:#ff6b5b;--ye:#ffd23f;--tq:#3fe0c5}
+:root{color-scheme:dark;--bg:#120e1a;--deep:#0b0910;--card:#1c1626;--ink:#f6f1ff;--mut:#a99cbd;--co:#ff6b5b;--ye:#ffd23f;--tq:#5cc8ff}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.big{font-family:"Black Han Sans",system-ui,sans-serif;font-weight:400}
@@ -22,11 +22,11 @@ main{max-width:1100px;margin:0 auto;padding:18px 16px 32px}
 header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 20px;margin-bottom:14px}
 h1{font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0;color:var(--ye)}
 .sub{color:var(--mut);margin:0}
-button{font:18px "Black Han Sans",sans-serif;border:0;border-radius:12px;padding:10px 18px;min-height:44px;cursor:pointer;background:#0f4a50;color:var(--ink)}
-button[aria-pressed=true]{background:var(--tq);color:#03181b}
+button{font:18px "Black Han Sans",sans-serif;border:0;border-radius:12px;padding:10px 18px;min-height:44px;cursor:pointer;background:#2e2440;color:var(--ink)}
+button[aria-pressed=true]{background:var(--tq);color:#0b0910}
 button.go{background:var(--co);color:#fff;font-size:22px;padding:12px 34px}
 button:focus-visible,.song:focus-visible{outline:3px solid var(--ye);outline-offset:3px}
-kbd{font:inherit;background:#0f4a50;color:var(--ink);border-radius:6px;padding:1px 8px;border-bottom:2px solid #03181b}
+kbd{font:inherit;background:#2e2440;color:var(--ink);border-radius:6px;padding:1px 8px;border-bottom:2px solid #0b0910}
 </style>
 <main>
 <header>
@@ -44,15 +44,15 @@ kbd{font:inherit;background:#0f4a50;color:var(--ink);border-radius:6px;padding:1
 .list{display:grid;gap:10px}
 .song{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border-radius:16px;padding:10px 14px 10px 10px;cursor:pointer;border:3px solid transparent;transition:transform .15s}
 .song:hover{transform:translateX(4px)}
-.song[aria-selected=true]{border-color:var(--ye);background:#0d4850}
-.art{width:64px;height:64px;border-radius:12px;display:grid;place-items:center;font:28px "Black Han Sans",sans-serif;color:#03181b}
+.song[aria-selected=true]{border-color:var(--ye);background:#2a2036}
+.art{width:64px;height:64px;border-radius:12px;display:grid;place-items:center;font:28px "Black Han Sans",sans-serif;color:#0b0910}
 .song h3{margin:0;font-size:21px;line-height:1.2}
 .song p{margin:0;color:var(--mut);font-size:14px}
 .rk{font:26px "Black Han Sans",sans-serif;color:var(--ye);min-width:40px;text-align:center}
-.rk.no{color:#3d6b70;font:13px "Gowun Dodum",sans-serif}
+.rk.no{color:#5a4c6e;font:13px "Gowun Dodum",sans-serif}
 .det{position:sticky;top:12px;background:var(--deep);border-radius:20px;padding:20px;display:grid;gap:16px}
 .cover{aspect-ratio:16/9;border-radius:14px;position:relative;overflow:hidden;display:flex;align-items:end;padding:16px}
-.cover h2{margin:0;font-size:clamp(28px,4vw,40px);line-height:1.05;color:#03181b;position:relative}
+.cover h2{margin:0;font-size:clamp(28px,4vw,40px);line-height:1.05;color:#0b0910;position:relative}
 .cover canvas{position:absolute;inset:0;width:100%;height:100%}
 .meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .meta div{background:var(--card);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--mut)}
@@ -69,7 +69,7 @@ input[type=range]{accent-color:var(--ye);flex:1}
 .panel h3 small{font:14px "Gowun Dodum",sans-serif;color:var(--mut)}
 .muted{color:var(--mut);font-size:14px;margin:0}
 .rank,.rooms,.mem{list-style:none;margin:0;padding:0;display:grid;gap:4px}
-.rank li,.mem li,.rooms li{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:6px 8px;border-radius:8px;background:#06262a}
+.rank li,.mem li,.rooms li{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:6px 8px;border-radius:8px;background:#151020}
 .rank li.muted,.rooms li.muted{display:block;background:none;padding:0}
 .rank li span{font:18px "Black Han Sans",sans-serif;color:var(--mut)}
 .rank li:nth-child(1) span{color:var(--ye)}
@@ -82,14 +82,14 @@ input[type=range]{accent-color:var(--ye);flex:1}
 .rooms li{grid-template-columns:minmax(0,1fr) auto}
 .rooms small{display:block;color:var(--mut)}
 .mem li{grid-template-columns:auto minmax(0,1fr) auto}
-.tag{font-size:12px;background:var(--ye);color:#03181b;border-radius:6px;padding:1px 6px}
+.tag{font-size:12px;background:var(--ye);color:#0b0910;border-radius:6px;padding:1px 6px}
 .code{font:22px "Black Han Sans",sans-serif;color:var(--ye);letter-spacing:.05em}
-input[type=text],#code{font:16px "Gowun Dodum",sans-serif;background:#03181b;color:var(--ink);border:2px solid #0f4a50;border-radius:10px;padding:8px 10px;min-height:44px;flex:1;min-width:120px}
+input[type=text],#code{font:16px "Gowun Dodum",sans-serif;background:#0b0910;color:var(--ink);border:2px solid #2e2440;border-radius:10px;padding:8px 10px;min-height:44px;flex:1;min-width:120px}
 #code:focus-visible{outline:3px solid var(--ye)}
 button:disabled{opacity:.5;cursor:not-allowed}
 .gate{display:grid;gap:8px;color:var(--ink);font-size:15px}
 .steps{display:flex;gap:8px;align-items:center}
-.steps span{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ye);color:#03181b;display:grid;place-items:center;font:14px "Black Han Sans",sans-serif}
+.steps span{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ye);color:#0b0910;display:grid;place-items:center;font:14px "Black Han Sans",sans-serif}
 .glogin{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;background:var(--co);color:#fff;text-decoration:none;font:18px "Black Han Sans",sans-serif;margin-top:4px}
 .glogin:hover{filter:brightness(1.08)}
 .glogin:focus-visible{outline:3px solid var(--ye);outline-offset:3px}
@@ -106,20 +106,22 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <div class="row"><button id="pv">▶ 미리듣기</button><button class="go" id="go" style="flex:1">시작!</button></div>
 <p class="sub" style="font-size:14px"><kbd>↑</kbd><kbd>↓</kbd> 곡 · <kbd>←</kbd><kbd>→</kbd> 난이도 · <kbd>Enter</kbd> 시작</p>
 <div class="panel" id="multi">
-<h3>같이 하기 <small>로그인 없이 방 코드로</small></h3>
+<div class="mtop"><h3>같이 하기</h3><span class="pill">로그인 없이 방 코드로</span></div>
 <p class="muted" id="mWait" hidden>연결 중…</p>
 <div id="mOut">
-<label for="nick" style="color:var(--ink)">닉네임 <input id="nick" maxlength="12" autocomplete="off" style="font:16px 'Gowun Dodum',sans-serif;background:#03181b;color:var(--ink);border:2px solid #0f4a50;border-radius:10px;padding:8px 10px;min-height:44px;flex:1"></label>
-<div class="row"><input id="code" maxlength="12" placeholder="방 코드" autocomplete="off" aria-label="방 코드"><button id="mJoin">참가</button></div>
-<button id="mMk" class="go" style="font-size:18px">방 만들기</button>
-<p class="muted">방을 만들고 코드나 초대 링크를 친구에게 보내 주세요. 친구는 코드만 넣으면 들어와요. 최대 8명.</p>
+<label class="fld"><span>내 닉네임</span><input id="nick" maxlength="12" autocomplete="off"></label>
+<div class="mgrid">
+<div class="mcard"><b>새 방 열기</b><small>코드를 친구에게 보내요</small><button id="mMk" class="go">방 만들기</button></div>
+<div class="mcard"><b>코드로 참가</b><small>친구가 준 코드를 입력해요</small><div class="join"><input id="code" maxlength="12" placeholder="코드" autocomplete="off" aria-label="방 코드"><button id="mJoin">참가</button></div></div>
+</div>
+<p class="muted">최대 8명 · 방장이 시작하면 모두 같이 시작해요</p>
 </div>
 <div id="mIn" hidden>
-<div class="row" style="justify-content:space-between"><span>방 코드 <b class="code" id="mCode"></b></span><span class="row"><button id="mCopy">초대 링크 복사</button><button id="mLv">나가기</button></span></div>
+<div class="rcode"><div><small>방 코드</small><b class="code" id="mCode"></b></div><button id="mCopy">초대 링크 복사</button></div>
 <ul class="mem" id="mem"></ul>
-<p class="muted" id="mHint"></p>
+<div class="mfoot"><p class="muted" id="mHint"></p><button id="mLv" class="ghost">나가기</button></div>
 </div>
-<p class="muted" id="mErr" style="color:var(--co)"></p>
+<p class="err" id="mErr"></p>
 </div>
 </aside>
 </section>
@@ -129,9 +131,9 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .hud div{font:22px "Black Han Sans",sans-serif}
 .hud span{display:block;font:13px "Gowun Dodum",sans-serif;color:var(--mut)}
 .play{max-width:640px;margin:0 auto}
-.stage{position:relative;border-radius:18px;overflow:hidden;background:var(--deep);border:3px solid #0f4a50;box-shadow:0 24px 70px #000a;touch-action:none;user-select:none;-webkit-user-select:none}
+.stage{position:relative;border-radius:18px;overflow:hidden;background:var(--deep);border:3px solid #2e2440;box-shadow:0 24px 70px #000a;touch-action:none;user-select:none;-webkit-user-select:none}
 #cv{display:block;width:100%;height:auto;aspect-ratio:1/1}
-.ov{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;text-align:center;gap:12px;background:#03181bde;padding:18px}
+.ov{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;text-align:center;gap:12px;background:#0b0910de;padding:18px}
 .ov h2{font-size:clamp(28px,7vw,42px);line-height:1.1;margin:0}
 .ov p{margin:0;color:var(--mut)}
 .grade{font:400 96px/1 "Black Han Sans",sans-serif;color:var(--ye)}
@@ -165,7 +167,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .live li>span{font:18px "Black Han Sans",sans-serif;color:var(--mut)}
 .live li b{font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .live li i{font:18px "Black Han Sans",sans-serif;font-style:normal;font-variant-numeric:tabular-nums}
-.live .hp{grid-column:2/4;height:6px;background:#0f4a50;border-radius:3px;overflow:hidden}
+.live .hp{grid-column:2/4;height:6px;background:#2e2440;border-radius:3px;overflow:hidden}
 .live .hp div{height:100%;background:var(--tq)}
 .live small{color:var(--mut);font-size:13px}
 </style>
@@ -173,27 +175,27 @@ button:disabled{opacity:.5;cursor:not-allowed}
 </main>
 
 <style id="skin">
-body{background:radial-gradient(1100px 600px at 0% -10%,#11666b 0,transparent 60%),radial-gradient(900px 520px at 105% 0%,#6a2330 0,transparent 55%),radial-gradient(800px 600px at 50% 120%,#0d4a52 0,transparent 60%),#04181b;background-attachment:fixed;min-height:100vh}
+body{background:radial-gradient(1100px 600px at 0% -10%,#6b2f55 0,transparent 60%),radial-gradient(900px 520px at 105% 0%,#7a3f1f 0,transparent 55%),radial-gradient(800px 600px at 50% 120%,#24306a 0,transparent 60%),#0c0911;background-attachment:fixed;min-height:100vh}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(#ffffff07 1px,transparent 1px),linear-gradient(90deg,#ffffff07 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:linear-gradient(#000,transparent 75%);mask-image:linear-gradient(#000,transparent 75%)}
 main{position:relative}
 header{padding-bottom:14px;border-bottom:1px solid #ffffff14;margin-bottom:22px}
-h1{font-size:clamp(40px,7vw,64px);background:linear-gradient(90deg,#ff6b5b,#ffd23f 50%,#3fe0c5);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 22px #ff6b5b44);display:flex;align-items:center;gap:14px}
+h1{font-size:clamp(40px,7vw,64px);background:linear-gradient(90deg,#ff6b5b,#ffd23f 50%,#5cc8ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 22px #ff6b5b44);display:flex;align-items:center;gap:14px}
 .eq{display:inline-flex;gap:4px;align-items:flex-end;height:34px}
-.eq i{width:6px;border-radius:3px;background:linear-gradient(#3fe0c5,#ffd23f);animation:eq .9s ease-in-out infinite}
+.eq i{width:6px;border-radius:3px;background:linear-gradient(#5cc8ff,#ffd23f);animation:eq .9s ease-in-out infinite}
 .eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.6s}.eq i:nth-child(4){animation-delay:-.15s}.eq i:nth-child(5){animation-delay:-.45s}
 @keyframes eq{0%,100%{height:25%}50%{height:100%}}
 @keyframes spin{to{transform:rotate(1turn)}}
-.song{background:linear-gradient(135deg,#0d434acc,#062a2fcc);border:2px solid #ffffff12;box-shadow:0 6px 18px #0006;position:relative;overflow:hidden}
+.song{background:linear-gradient(135deg,#221a30cc,#150f1ecc);border:2px solid #ffffff12;box-shadow:0 6px 18px #0006;position:relative;overflow:hidden}
 .song::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#ffffff12 50%,transparent 70%);transform:translateX(-100%);transition:transform .7s;pointer-events:none}
 .song:hover::after{transform:translateX(100%)}
-.song[aria-selected=true]{border-color:var(--ye);background:linear-gradient(135deg,#17616a,#0b3d44);box-shadow:0 0 0 1px var(--ye),0 10px 30px #ffd23f2e}
+.song[aria-selected=true]{border-color:var(--ye);background:linear-gradient(135deg,#3a2a4a,#261d35);box-shadow:0 0 0 1px var(--ye),0 10px 30px #ffd23f2e}
 .art{position:relative;overflow:hidden;border-radius:50%;box-shadow:inset 0 0 0 3px #ffffff40,0 4px 14px #0008}
 .art::before{content:"";position:absolute;inset:-20%;background:repeating-conic-gradient(#ffffff26 0 12deg,transparent 12deg 30deg);animation:spin 14s linear infinite}
-.art::after{content:"";position:absolute;z-index:1;width:36%;height:36%;left:32%;top:32%;border-radius:50%;background:#03181b;box-shadow:0 0 0 3px #ffffff55}
+.art::after{content:"";position:absolute;z-index:1;width:36%;height:36%;left:32%;top:32%;border-radius:50%;background:#0b0910;box-shadow:0 0 0 3px #ffffff55}
 .art span{position:relative;z-index:2;font-size:13px;color:#ffd23f}
 .song[aria-selected=true] .art::before{animation-duration:2.5s}
 .song h3{font-size:22px}
-.det{background:linear-gradient(180deg,#0b3c43f2,#03181bf2);border:1px solid #ffffff16;box-shadow:0 24px 70px #000a}
+.det{background:linear-gradient(180deg,#211a2ef2,#0b0910f2);border:1px solid #ffffff16;box-shadow:0 24px 70px #000a}
 .cover{aspect-ratio:16/10;box-shadow:0 14px 40px #0009}
 .cover::before{content:"";position:absolute;width:62%;aspect-ratio:1;right:-12%;top:-22%;border-radius:50%;background:radial-gradient(circle,#fff6 0 6%,var(--lbl,#ff6b5b) 6% 22%,transparent 22%),repeating-radial-gradient(circle,#0a1416 0 2px,#162427 2px 5px);box-shadow:0 10px 40px #0008;animation:spin 5s linear infinite;z-index:0}
 .cover canvas{z-index:1}.cover h2{z-index:2;font-size:clamp(30px,4.6vw,46px);text-shadow:0 2px 0 #ffffff66}
@@ -202,34 +204,58 @@ h1{font-size:clamp(40px,7vw,64px);background:linear-gradient(90deg,#ff6b5b,#ffd2
 button{transition:transform .1s,filter .2s,box-shadow .2s}
 button:hover:not(:disabled){filter:brightness(1.15)}button:active:not(:disabled){transform:translateY(1px) scale(.98)}
 button.go{background:linear-gradient(135deg,#ff6b5b,#ffa94d);box-shadow:0 8px 26px #ff6b5b55;text-shadow:0 1px 0 #0003}
-button[aria-pressed=true]{background:linear-gradient(135deg,#3fe0c5,#b6f7ea);box-shadow:0 6px 18px #3fe0c544}
-.stage{border:2px solid #ffffff1c;box-shadow:0 0 0 6px #ffffff06,0 30px 80px #000c,0 0 70px #3fe0c526}
-.live{border:1px solid #ffffff14;background:linear-gradient(180deg,#0b3c43,#03181b)}
+button[aria-pressed=true]{background:linear-gradient(135deg,#5cc8ff,#c4ecff);box-shadow:0 6px 18px #5cc8ff44}
+.stage{border:2px solid #ffffff1c;box-shadow:0 0 0 6px #ffffff06,0 30px 80px #000c,0 0 70px #5cc8ff26}
+.live{border:1px solid #ffffff14;background:linear-gradient(180deg,#211a2e,#0b0910)}
 .grade{background:linear-gradient(180deg,#fff,#ffd23f);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 24px #ffd23f66);font-size:120px}
+.mtop{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pill{font-size:12px;padding:3px 10px;border-radius:99px;background:#ff6b5b22;color:#ffb4a8;border:1px solid #ff6b5b55}
+#multi{gap:12px}#mOut,#mIn{display:grid;gap:12px}
+.fld{display:grid;gap:6px;color:var(--mut);font-size:13px}
+.fld input,#code{width:100%;font:16px "Gowun Dodum",sans-serif;background:#0b0910;color:var(--ink);border:1px solid #ffffff22;border-radius:10px;padding:9px 12px;min-height:44px;min-width:0}
+.fld input:focus-visible,#code:focus-visible{outline:2px solid var(--ye);border-color:transparent}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.mcard{display:grid;gap:4px;align-content:start;padding:12px;border-radius:14px;background:#ffffff08;border:1px solid #ffffff14}
+.mcard b{font:17px "Black Han Sans",sans-serif;font-weight:400}.mcard small{color:var(--mut);font-size:13px;margin-bottom:6px}
+.mcard .go{font-size:18px;padding:10px;width:100%}
+.join{display:flex;gap:6px}.join input{flex:1}.join button{padding:10px 14px}
+.rcode{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,#ff6b5b26,#ffd23f14);border:1px dashed #ffd23f66}
+.rcode small{display:block;color:var(--mut);font-size:12px}
+.rcode .code{font-size:30px;letter-spacing:.12em}
+#multi .mem li{grid-template-columns:36px minmax(0,1fr) auto;padding:8px 10px;background:#ffffff07;border-radius:12px}
+#multi .mem li b small{color:var(--mut);font-size:12px}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:16px "Black Han Sans",sans-serif;color:#120e1a}
+.tag{font:12px "Gowun Dodum",sans-serif;background:var(--ye);color:#120e1a;border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:2px}
+.st{font-size:12px;padding:3px 9px;border-radius:99px;background:#ffffff12;color:var(--mut);white-space:nowrap}
+.st-play{background:#5cc8ff26;color:#a8e0ff}.st-done{background:#ffd23f26;color:#ffe27a}
+.mfoot{display:flex;align-items:center;justify-content:space-between;gap:10px}
+button.ghost{background:transparent;border:1px solid #ffffff2a;color:var(--mut);font-size:15px;padding:6px 14px;min-height:40px;flex:none}
+.err{color:#ff8a7d;font-size:14px;margin:0}.err:empty{display:none}
+.rooms li{background:#ffffff07}
 </style>
 <script>
 {
 const $=id=>document.getElementById(id);
 const cv=$('cv'),x=cv.getContext('2d'),W=600,H=600,HY=510,N=6,LW=W/N;
 const KEYS=['KeyS','KeyD','KeyF','KeyJ','KeyK','KeyL'],LBL=['S','D','F','J','K','L'];
-const COL=['#ff6b5b','#ffd23f','#3fe0c5','#3fe0c5','#ffd23f','#ff6b5b'];
+const COL=['#ff6b5b','#ffd23f','#5cc8ff','#ff7ab8','#ffd23f','#ff6b5b'];
 const SC={minor:[0,2,3,5,7,8,10,12,14,15,17],major:[0,2,4,5,7,9,11,12,14,16,17],pmin:[0,3,5,7,10,12,15,17,19],pmaj:[0,2,4,7,9,12,14,16,19],harm:[0,2,3,5,7,8,11,12,14,15,17]};
 const DR={four:{k:[0,2,4,6],s:[2,6]},rock:{k:[0,3,4],s:[2,6]},half:{k:[0,5],s:[4]},dnb:{k:[0,5],s:[2,6]},march:{k:[0,2,4,6,7],s:[2,6]}};
 const SONGS=[
  {n:'새벽 드라이브',g:'신스팝',bpm:112,root:57,prog:[0,-4,3,-2],bars:24,sc:'minor',dr:'rock',lead:'square',c:['#ff6b5b','#ffd23f'],lv:[2,5,8]},
- {n:'파도 위의 별',g:'시티팝',bpm:124,root:60,prog:[0,9,5,7],bars:26,sc:'major',dr:'rock',lead:'triangle',c:['#3fe0c5','#ffd23f'],lv:[2,5,8]},
+ {n:'파도 위의 별',g:'시티팝',bpm:124,root:60,prog:[0,9,5,7],bars:26,sc:'major',dr:'rock',lead:'triangle',c:['#5cc8ff','#ffd23f'],lv:[2,5,8]},
  {n:'봄날의 산책',g:'로파이',bpm:88,root:53,prog:[0,4,9,7],bars:18,sc:'pmaj',dr:'half',lead:'triangle',c:['#ffb3c1','#ffd23f'],lv:[1,3,6]},
- {n:'여름 축제',g:'트로피컬 하우스',bpm:118,root:58,prog:[0,5,9,7],bars:26,sc:'pmaj',dr:'four',lead:'triangle',c:['#ffd23f','#3fe0c5'],lv:[2,5,8]},
- {n:'네온 아케이드',g:'칩튠',bpm:140,root:52,prog:[0,-4,-2,-5],bars:28,sc:'pmin',dr:'four',lead:'square',c:['#3fe0c5','#ff6b5b'],lv:[3,6,10]},
- {n:'한밤의 질주',g:'유로비트',bpm:152,root:55,prog:[0,3,5,3],bars:32,sc:'minor',dr:'four',lead:'sawtooth',c:['#ff6b5b','#3fe0c5'],lv:[4,7,11]},
- {n:'폭풍 전야',g:'드럼 앤 베이스',bpm:172,root:50,prog:[0,-2,-4,-5],bars:34,sc:'minor',dr:'dnb',lead:'sawtooth',c:['#7fd1ff','#eafaf7'],lv:[4,8,12]},
+ {n:'여름 축제',g:'트로피컬 하우스',bpm:118,root:58,prog:[0,5,9,7],bars:26,sc:'pmaj',dr:'four',lead:'triangle',c:['#ffd23f','#5cc8ff'],lv:[2,5,8]},
+ {n:'네온 아케이드',g:'칩튠',bpm:140,root:52,prog:[0,-4,-2,-5],bars:28,sc:'pmin',dr:'four',lead:'square',c:['#5cc8ff','#ff6b5b'],lv:[3,6,10]},
+ {n:'한밤의 질주',g:'유로비트',bpm:152,root:55,prog:[0,3,5,3],bars:32,sc:'minor',dr:'four',lead:'sawtooth',c:['#ff6b5b','#5cc8ff'],lv:[4,7,11]},
+ {n:'폭풍 전야',g:'드럼 앤 베이스',bpm:172,root:50,prog:[0,-2,-4,-5],bars:34,sc:'minor',dr:'dnb',lead:'sawtooth',c:['#7fd1ff','#f6f1ff'],lv:[4,8,12]},
  {n:'최종 보스',g:'하드코어',bpm:184,root:48,prog:[0,1,0,-1],bars:36,sc:'harm',dr:'march',lead:'sawtooth',c:['#ff3b3b','#ffd23f'],lv:[5,9,14]},
- {n:'비 오는 카페',g:'재즈합',bpm:84,root:50,prog:[0,5,-2,3],bars:18,sc:'minor',dr:'half',lead:'triangle',c:['#9fb7ff','#eafaf7'],lv:[1,3,6]},
+ {n:'비 오는 카페',g:'재즈합',bpm:84,root:50,prog:[0,5,-2,3],bars:18,sc:'minor',dr:'half',lead:'triangle',c:['#9fb7ff','#f6f1ff'],lv:[1,3,6]},
  {n:'달빛 정원',g:'드림팝',bpm:100,root:52,prog:[0,-3,5,7],bars:22,sc:'pmaj',dr:'rock',lead:'triangle',c:['#c7b8ff','#7fd1ff'],lv:[2,4,7]},
  {n:'펑키 몽키',g:'펑크',bpm:108,root:53,prog:[0,5,0,7],bars:24,sc:'pmin',dr:'rock',lead:'square',c:['#ff9f1c','#ff6b5b'],lv:[2,5,9]},
  {n:'사막의 신기루',g:'오리엔탈 일렉트로',bpm:132,root:52,prog:[0,1,0,-2],bars:28,sc:'harm',dr:'four',lead:'square',c:['#f4a261','#ffd23f'],lv:[3,6,10]},
  {n:'우주 정거장',g:'트랜스',bpm:138,root:57,prog:[0,-4,-2,-5],bars:30,sc:'minor',dr:'four',lead:'sawtooth',c:['#4cc9f0','#7b8cff'],lv:[3,7,11]},
- {n:'빛의 속도',g:'스피드코어',bpm:200,root:50,prog:[0,-1,-3,-5],bars:40,sc:'pmin',dr:'march',lead:'sawtooth',c:['#eafaf7','#ff3b3b'],lv:[6,10,15]}
+ {n:'빛의 속도',g:'스피드코어',bpm:200,root:50,prog:[0,-1,-3,-5],bars:40,sc:'pmin',dr:'march',lead:'sawtooth',c:['#f6f1ff','#ff3b3b'],lv:[6,10,15]}
 ];
 const DIFFS=['쉬움','보통','어려움'];
 let song=0,diff=1,speed=3;
@@ -424,23 +450,23 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){if(st==='p
 function fit(){const d=Math.min(devicePixelRatio||1,2),w=cv.clientWidth;if(!w)return;cv.width=w*d;cv.height=w*d;x.setTransform(cv.width/W,0,0,cv.height/H,0,0)}
 const ro=new ResizeObserver(fit);ro.observe(cv);
 
-const JTXT={p:['PERFECT','#ffd23f'],g:['GREAT','#3fe0c5'],o:['GOOD','#8fbcb6'],m:['MISS','#ff6b5b']};
+const JTXT={p:['PERFECT','#ffd23f'],g:['GREAT','#5cc8ff'],o:['GOOD','#a99cbd'],m:['MISS','#ff6b5b']};
 function draw(){
- x.fillStyle='#03181b';x.fillRect(0,0,W,H);
+ x.fillStyle='#0b0910';x.fillRect(0,0,W,H);
  const n=st==='play'?now():S?S.end:0,s=SONGS[song];
  const beat=60/s.bpm,pulse=st==='play'&&n>0?Math.max(0,1-((n%beat)/beat)*3):0;
  for(let l=0;l<N;l++){
-  const lx=l*LW;{const lg=x.createLinearGradient(0,0,0,H);lg.addColorStop(0,'#03181b');lg.addColorStop(1,l%2?'#0a3238':'#0c3a41');x.fillStyle=lg;x.fillRect(lx,0,LW,H)}
+  const lx=l*LW;{const lg=x.createLinearGradient(0,0,0,H);lg.addColorStop(0,'#0b0910');lg.addColorStop(1,l%2?'#1a1426':'#1d1629');x.fillStyle=lg;x.fillRect(lx,0,LW,H)}
   if(held[l]||flash[l]>0){const g=x.createLinearGradient(0,HY,0,0);g.addColorStop(0,COL[l]+'66');g.addColorStop(1,COL[l]+'00');x.fillStyle=g;x.fillRect(lx,0,LW,HY)}
   flash[l]=Math.max(0,flash[l]-.08);
  }
- x.strokeStyle='#0f4a50';x.lineWidth=2;for(let l=1;l<N;l++){x.beginPath();x.moveTo(l*LW,0);x.lineTo(l*LW,H);x.stroke()}
- x.strokeStyle='#1a6a72';x.lineWidth=3;x.beginPath();x.moveTo(W/2,0);x.lineTo(W/2,H);x.stroke();
+ x.strokeStyle='#2e2440';x.lineWidth=2;for(let l=1;l<N;l++){x.beginPath();x.moveTo(l*LW,0);x.lineTo(l*LW,H);x.stroke()}
+ x.strokeStyle='#3a2d50';x.lineWidth=3;x.beginPath();x.moveTo(W/2,0);x.lineTo(W/2,H);x.stroke();
  x.shadowColor='#ffd23f';x.shadowBlur=10+pulse*24;x.fillStyle='rgba(255,210,63,'+(.6+pulse*.4)+')';x.fillRect(0,HY-3,W,6);x.shadowBlur=0;
  x.textAlign='center';x.font='24px "Black Han Sans",sans-serif';
  for(let l=0;l<N;l++){
-  {const kg=x.createLinearGradient(0,HY+16,0,HY+64);kg.addColorStop(0,held[l]?'#fff':'#16575e');kg.addColorStop(1,held[l]?COL[l]:'#0b3a40');x.fillStyle=kg;if(held[l]){x.shadowColor=COL[l];x.shadowBlur=24}x.beginPath();x.roundRect(l*LW+7,HY+16,LW-14,48,12);x.fill();x.shadowBlur=0}
-  x.fillStyle=held[l]?'#03181b':'#8fbcb6';x.fillText(LBL[l],l*LW+LW/2,HY+49);
+  {const kg=x.createLinearGradient(0,HY+16,0,HY+64);kg.addColorStop(0,held[l]?'#fff':'#3a2d50');kg.addColorStop(1,held[l]?COL[l]:'#241c33');x.fillStyle=kg;if(held[l]){x.shadowColor=COL[l];x.shadowBlur=24}x.beginPath();x.roundRect(l*LW+7,HY+16,LW-14,48,12);x.fill();x.shadowBlur=0}
+  x.fillStyle=held[l]?'#0b0910':'#a99cbd';x.fillText(LBL[l],l*LW+LW/2,HY+49);
  }
  if(st==='play'){
   const pps=speed*200;
@@ -456,25 +482,25 @@ function draw(){
   // 체력바
   S.hpShow+=(S.hp-S.hpShow)*.15;
   const pt0=performance.now(),hurt=pt0-S.hurt<250,bw=W-40,v=S.hpShow/100;
-  x.fillStyle='#03181bcc';x.beginPath();x.roundRect(14,12,W-28,30,10);x.fill();
-  x.fillStyle='#0f4a50';x.beginPath();x.roundRect(20,18,bw,18,7);x.fill();
-  x.fillStyle=hurt?'#ffffff':v>.5?'#3fe0c5':v>.25?'#ffd23f':'#ff6b5b';
+  x.fillStyle='#0b0910cc';x.beginPath();x.roundRect(14,12,W-28,30,10);x.fill();
+  x.fillStyle='#2e2440';x.beginPath();x.roundRect(20,18,bw,18,7);x.fill();
+  x.fillStyle=hurt?'#ffffff':v>.5?'#5cc8ff':v>.25?'#ffd23f':'#ff6b5b';
   if(v>0){x.beginPath();x.roundRect(20,18,bw*v,18,7);x.fill()}
-  x.fillStyle='#03181b';x.font='15px "Black Han Sans",sans-serif';x.textAlign='start';x.fillText('HP '+Math.ceil(S.hp),28,33);x.textAlign='center';
+  x.fillStyle='#0b0910';x.font='15px "Black Han Sans",sans-serif';x.textAlign='start';x.fillText('HP '+Math.ceil(S.hp),28,33);x.textAlign='center';
   if(v<.25&&st==='play'){x.strokeStyle='rgba(255,107,91,'+(.4+.4*Math.sin(pt0/120))+')';x.lineWidth=10;x.strokeRect(0,0,W,H)}
  }
  if(st==='play'){
   const ahead=ac.currentTime+.25;
   while(ei<S.ev.length&&t0+S.ev[ei].t<ahead){const e=S.ev[ei++];play(e,Math.max(t0+e.t,ac.currentTime),s.lead)}
-  if(n<0){x.fillStyle='#eafaf7';x.font='72px "Black Han Sans",sans-serif';x.fillText(Math.ceil(-n),W/2,H/2-20)}
-  x.fillStyle='#3fe0c5';x.fillRect(0,0,W*Math.max(0,Math.min(1,n/S.end)),4);
+  if(n<0){x.fillStyle='#f6f1ff';x.font='72px "Black Han Sans",sans-serif';x.fillText(Math.ceil(-n),W/2,H/2-20)}
+  x.fillStyle='#5cc8ff';x.fillRect(0,0,W*Math.max(0,Math.min(1,n/S.end)),4);
   if(n>S.end)finish();
  }
  const pt=performance.now();
  fx=fx.filter(f=>pt-f.t<300);
  for(const p of sparks){p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.a-=.03;x.globalAlpha=Math.max(0,p.a);x.fillStyle=p.c;x.fillRect(p.x-2,p.y-2,4,4)}x.globalAlpha=1;sparks=sparks.filter(p=>p.a>0);
  for(const f of fx){const a=1-(pt-f.t)/300;x.strokeStyle=JTXT[f.k][1];x.globalAlpha=a;x.lineWidth=4;x.beginPath();x.arc(f.l*LW+LW/2,HY,16+(1-a)*36,0,7);x.stroke()}x.globalAlpha=1;
- if(judge&&pt-jt<500&&st==='play'){const [tx,c]=JTXT[judge],sc=1+Math.max(0,.3-(pt-jt)/300);x.save();x.translate(W/2,H*.4);x.scale(sc,sc);x.fillStyle=c;x.font='44px "Black Han Sans",sans-serif';x.fillText(tx,0,0);if(S.combo>1&&judge!=='m'){x.fillStyle='#eafaf7';x.font='28px "Black Han Sans",sans-serif';x.fillText(S.combo+' 콤보',0,40)}x.restore()}
+ if(judge&&pt-jt<500&&st==='play'){const [tx,c]=JTXT[judge],sc=1+Math.max(0,.3-(pt-jt)/300);x.save();x.translate(W/2,H*.4);x.scale(sc,sc);x.fillStyle=c;x.font='44px "Black Han Sans",sans-serif';x.fillText(tx,0,0);if(S.combo>1&&judge!=='m'){x.fillStyle='#f6f1ff';x.font='28px "Black Han Sans",sans-serif';x.fillText(S.combo+' 콤보',0,40)}x.restore()}
 }
 function loop(tm){if(st==='sel')drawViz(tm);else draw();requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
@@ -572,13 +598,14 @@ function fail(m){if(st==='play'&&!isHost){}leaveRoom();setErr(m)}
 const newCode=()=>{const a='abcdefghjkmnpqrstuvwxyz23456789';let c='';for(let i=0;i<5;i++)c+=a[Math.floor(Math.random()*a.length)];return c};
 const normCode=v=>String(v||'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,12);
 
+const AVC=['#ff6b5b','#ffd23f','#5cc8ff','#ff7ab8','#ffa94d','#b8a1ff','#7ee08a','#f6f1ff'];
 function renderMulti(){
  $('mWait').hidden=!!NR||!PEER;
  $('mOut').hidden=!!NR||!!PEER;$('mIn').hidden=!NR;
  if(NR){
   $('mCode').textContent=roomCode;
   const ps=players(),ST={lobby:'대기',play:'플레이 중',done:'완료'};
-  $('mem').innerHTML=ps.map((p,i)=>`<li class="${p.id===me?'me':''}">${i===0?'<span class="tag">방장</span>':'<span></span>'}<b>${esc(p.name)}${p.id===me?' (나)':''}</b><small class="muted">${esc(ST[p.st]||'대기')}</small></li>`).join('');
+  $('mem').innerHTML=ps.map((p,i)=>`<li class="${p.id===me?'me':''}"><span class="av" style="background:${AVC[i%AVC.length]}">${esc(p.name.slice(0,1))}</span><b>${esc(p.name)}${p.id===me?' <small>(나)</small>':''}${i===0?' <span class="tag">방장</span>':''}</b><span class="st st-${p.st}">${esc(ST[p.st]||'대기')}</span></li>`).join('');
   $('mHint').textContent=isHost?(ps.length<2?'친구에게 방 코드나 초대 링크를 보내 주세요. 혼자서도 시작할 수 있어요.':'곡과 난이도를 고르고 시작하면 모두 같이 시작돼요.'):(hostConn&&hostConn.open?'방장이 고른 곡으로 같이 시작돼요.':'방장에게 연결 중…');
  }
  const g=$('go');
@@ -602,7 +629,7 @@ function renderLive(){
  $('live').hidden=false;
  const ps=players().filter(p=>p.st!=='lobby'||p.id===me).sort((a,b)=>b.sc-a.sc);
  $('liveList').innerHTML=ps.map((p,i)=>{const tag=p.f?'탈락':p.st==='done'?'완료':p.st==='play'?p.cb+' 콤보':'대기';
-  return `<li class="${p.id===me?'me':''}"><span>${i+1}</span><b>${esc(p.name)}${p.id===me?' (나)':''} <small>${tag}</small></b><i>${p.sc.toLocaleString()}</i><div class="hp"><div style="width:${p.hp}%;background:${p.hp>50?'#3fe0c5':p.hp>25?'#ffd23f':'#ff6b5b'}"></div></div></li>`}).join('');
+  return `<li class="${p.id===me?'me':''}"><span>${i+1}</span><b>${esc(p.name)}${p.id===me?' (나)':''} <small>${tag}</small></b><i>${p.sc.toLocaleString()}</i><div class="hp"><div style="width:${p.hp}%;background:${p.hp>50?'#5cc8ff':p.hp>25?'#ffd23f':'#ff6b5b'}"></div></div></li>`}).join('');
 }
 setInterval(()=>{if(NR&&st==='play')pushPlay();if(NR&&st!=='sel')renderLive()},300);
 addEventListener('beforeunload',()=>{try{PEER&&PEER.destroy()}catch(e){}});
